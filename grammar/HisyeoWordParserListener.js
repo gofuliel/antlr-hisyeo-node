@@ -1,69 +1,63 @@
-// Generated from C:\Users\madca\IdeaProjects\antlr-hisyeo\grammar\HisyeoWordParser.g4 by ANTLR 4.7.2
+// Generated from C:/Users/madca/IdeaProjects/antlr-hisyeo/grammar/HisyeoWordParser.g4 by ANTLR 4.13.2
 // jshint ignore: start
-var antlr4 = require('antlr4/index');
+import antlr4 from 'antlr4';
 
 // This class defines a complete listener for a parse tree produced by HisyeoWordParser.
-function HisyeoWordParserListener() {
-	antlr4.tree.ParseTreeListener.call(this);
-	return this;
+export default class HisyeoWordParserListener extends antlr4.tree.ParseTreeListener {
+
+	// Enter a parse tree produced by HisyeoWordParser#postposition.
+	enterPostposition(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoWordParser#postposition.
+	exitPostposition(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoWordParser#pronoun.
+	enterPronoun(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoWordParser#pronoun.
+	exitPronoun(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoWordParser#rawVerbs.
+	enterRawVerbs(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoWordParser#rawVerbs.
+	exitRawVerbs(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoWordParser#rawNouns.
+	enterRawNouns(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoWordParser#rawNouns.
+	exitRawNouns(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoWordParser#rawModifiers.
+	enterRawModifiers(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoWordParser#rawModifiers.
+	exitRawModifiers(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoWordParser#connector.
+	enterConnector(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoWordParser#connector.
+	exitConnector(ctx) {
+	}
+
+
+
 }
-
-HisyeoWordParserListener.prototype = Object.create(antlr4.tree.ParseTreeListener.prototype);
-HisyeoWordParserListener.prototype.constructor = HisyeoWordParserListener;
-
-// Enter a parse tree produced by HisyeoWordParser#postposition.
-HisyeoWordParserListener.prototype.enterPostposition = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoWordParser#postposition.
-HisyeoWordParserListener.prototype.exitPostposition = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoWordParser#pronoun.
-HisyeoWordParserListener.prototype.enterPronoun = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoWordParser#pronoun.
-HisyeoWordParserListener.prototype.exitPronoun = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoWordParser#rawVerbs.
-HisyeoWordParserListener.prototype.enterRawVerbs = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoWordParser#rawVerbs.
-HisyeoWordParserListener.prototype.exitRawVerbs = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoWordParser#rawNouns.
-HisyeoWordParserListener.prototype.enterRawNouns = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoWordParser#rawNouns.
-HisyeoWordParserListener.prototype.exitRawNouns = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoWordParser#rawModifiers.
-HisyeoWordParserListener.prototype.enterRawModifiers = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoWordParser#rawModifiers.
-HisyeoWordParserListener.prototype.exitRawModifiers = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoWordParser#connector.
-HisyeoWordParserListener.prototype.enterConnector = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoWordParser#connector.
-HisyeoWordParserListener.prototype.exitConnector = function(ctx) {
-};
-
-
-
-exports.HisyeoWordParserListener = HisyeoWordParserListener;

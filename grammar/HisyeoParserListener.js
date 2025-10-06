@@ -1,285 +1,279 @@
-// Generated from C:\Users\madca\IdeaProjects\antlr-hisyeo\grammar\HisyeoParser.g4 by ANTLR 4.7.2
+// Generated from C:/Users/madca/IdeaProjects/antlr-hisyeo/grammar/HisyeoParser.g4 by ANTLR 4.13.2
 // jshint ignore: start
-var antlr4 = require('antlr4/index');
+import antlr4 from 'antlr4';
 
 // This class defines a complete listener for a parse tree produced by HisyeoParser.
-function HisyeoParserListener() {
-	antlr4.tree.ParseTreeListener.call(this);
-	return this;
+export default class HisyeoParserListener extends antlr4.tree.ParseTreeListener {
+
+	// Enter a parse tree produced by HisyeoParser#sentences.
+	enterSentences(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#sentences.
+	exitSentences(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#sentence.
+	enterSentence(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#sentence.
+	exitSentence(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#restrictedSentence.
+	enterRestrictedSentence(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#restrictedSentence.
+	exitRestrictedSentence(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#freeAgentConstituent.
+	enterFreeAgentConstituent(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#freeAgentConstituent.
+	exitFreeAgentConstituent(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#constituent.
+	enterConstituent(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#constituent.
+	exitConstituent(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#modifierClause.
+	enterModifierClause(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#modifierClause.
+	exitModifierClause(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#subordinateClause.
+	enterSubordinateClause(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#subordinateClause.
+	exitSubordinateClause(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#transitiveVerb.
+	enterTransitiveVerb(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#transitiveVerb.
+	exitTransitiveVerb(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#quantity.
+	enterQuantity(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#quantity.
+	exitQuantity(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#preposition.
+	enterPreposition(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#preposition.
+	exitPreposition(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#prepParticle.
+	enterPrepParticle(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#prepParticle.
+	exitPrepParticle(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#nounPhrase.
+	enterNounPhrase(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#nounPhrase.
+	exitNounPhrase(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#prepPhrase.
+	enterPrepPhrase(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#prepPhrase.
+	exitPrepPhrase(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#contentWord.
+	enterContentWord(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#contentWord.
+	exitContentWord(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#nonVerbWord.
+	enterNonVerbWord(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#nonVerbWord.
+	exitNonVerbWord(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#expandedWord.
+	enterExpandedWord(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#expandedWord.
+	exitExpandedWord(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#contentParticles.
+	enterContentParticles(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#contentParticles.
+	exitContentParticles(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#baseVerb.
+	enterBaseVerb(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#baseVerb.
+	exitBaseVerb(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#verbMarker.
+	enterVerbMarker(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#verbMarker.
+	exitVerbMarker(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#verbModifier.
+	enterVerbModifier(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#verbModifier.
+	exitVerbModifier(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#baseNoun.
+	enterBaseNoun(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#baseNoun.
+	exitBaseNoun(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#baseModifier.
+	enterBaseModifier(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#baseModifier.
+	exitBaseModifier(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#relativeQuantity.
+	enterRelativeQuantity(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#relativeQuantity.
+	exitRelativeQuantity(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#nominalQuantity.
+	enterNominalQuantity(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#nominalQuantity.
+	exitNominalQuantity(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#postposition.
+	enterPostposition(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#postposition.
+	exitPostposition(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#pronoun.
+	enterPronoun(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#pronoun.
+	exitPronoun(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#rawVerbs.
+	enterRawVerbs(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#rawVerbs.
+	exitRawVerbs(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#rawNouns.
+	enterRawNouns(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#rawNouns.
+	exitRawNouns(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#rawModifiers.
+	enterRawModifiers(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#rawModifiers.
+	exitRawModifiers(ctx) {
+	}
+
+
+	// Enter a parse tree produced by HisyeoParser#connector.
+	enterConnector(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#connector.
+	exitConnector(ctx) {
+	}
+
+
+
 }
-
-HisyeoParserListener.prototype = Object.create(antlr4.tree.ParseTreeListener.prototype);
-HisyeoParserListener.prototype.constructor = HisyeoParserListener;
-
-// Enter a parse tree produced by HisyeoParser#sentences.
-HisyeoParserListener.prototype.enterSentences = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#sentences.
-HisyeoParserListener.prototype.exitSentences = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#sentence.
-HisyeoParserListener.prototype.enterSentence = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#sentence.
-HisyeoParserListener.prototype.exitSentence = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#restrictedSentence.
-HisyeoParserListener.prototype.enterRestrictedSentence = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#restrictedSentence.
-HisyeoParserListener.prototype.exitRestrictedSentence = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#freeAgentConstituent.
-HisyeoParserListener.prototype.enterFreeAgentConstituent = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#freeAgentConstituent.
-HisyeoParserListener.prototype.exitFreeAgentConstituent = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#constituent.
-HisyeoParserListener.prototype.enterConstituent = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#constituent.
-HisyeoParserListener.prototype.exitConstituent = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#modifierClause.
-HisyeoParserListener.prototype.enterModifierClause = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#modifierClause.
-HisyeoParserListener.prototype.exitModifierClause = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#subordinateClause.
-HisyeoParserListener.prototype.enterSubordinateClause = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#subordinateClause.
-HisyeoParserListener.prototype.exitSubordinateClause = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#transitiveVerb.
-HisyeoParserListener.prototype.enterTransitiveVerb = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#transitiveVerb.
-HisyeoParserListener.prototype.exitTransitiveVerb = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#quantity.
-HisyeoParserListener.prototype.enterQuantity = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#quantity.
-HisyeoParserListener.prototype.exitQuantity = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#preposition.
-HisyeoParserListener.prototype.enterPreposition = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#preposition.
-HisyeoParserListener.prototype.exitPreposition = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#prepParticle.
-HisyeoParserListener.prototype.enterPrepParticle = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#prepParticle.
-HisyeoParserListener.prototype.exitPrepParticle = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#nounPhrase.
-HisyeoParserListener.prototype.enterNounPhrase = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#nounPhrase.
-HisyeoParserListener.prototype.exitNounPhrase = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#prepPhrase.
-HisyeoParserListener.prototype.enterPrepPhrase = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#prepPhrase.
-HisyeoParserListener.prototype.exitPrepPhrase = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#contentWord.
-HisyeoParserListener.prototype.enterContentWord = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#contentWord.
-HisyeoParserListener.prototype.exitContentWord = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#nonVerbWord.
-HisyeoParserListener.prototype.enterNonVerbWord = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#nonVerbWord.
-HisyeoParserListener.prototype.exitNonVerbWord = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#expandedWord.
-HisyeoParserListener.prototype.enterExpandedWord = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#expandedWord.
-HisyeoParserListener.prototype.exitExpandedWord = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#contentParticles.
-HisyeoParserListener.prototype.enterContentParticles = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#contentParticles.
-HisyeoParserListener.prototype.exitContentParticles = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#baseVerb.
-HisyeoParserListener.prototype.enterBaseVerb = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#baseVerb.
-HisyeoParserListener.prototype.exitBaseVerb = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#verbMarker.
-HisyeoParserListener.prototype.enterVerbMarker = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#verbMarker.
-HisyeoParserListener.prototype.exitVerbMarker = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#verbModifier.
-HisyeoParserListener.prototype.enterVerbModifier = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#verbModifier.
-HisyeoParserListener.prototype.exitVerbModifier = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#baseNoun.
-HisyeoParserListener.prototype.enterBaseNoun = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#baseNoun.
-HisyeoParserListener.prototype.exitBaseNoun = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#baseModifier.
-HisyeoParserListener.prototype.enterBaseModifier = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#baseModifier.
-HisyeoParserListener.prototype.exitBaseModifier = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#relativeQuantity.
-HisyeoParserListener.prototype.enterRelativeQuantity = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#relativeQuantity.
-HisyeoParserListener.prototype.exitRelativeQuantity = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#nominalQuantity.
-HisyeoParserListener.prototype.enterNominalQuantity = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#nominalQuantity.
-HisyeoParserListener.prototype.exitNominalQuantity = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#postposition.
-HisyeoParserListener.prototype.enterPostposition = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#postposition.
-HisyeoParserListener.prototype.exitPostposition = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#pronoun.
-HisyeoParserListener.prototype.enterPronoun = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#pronoun.
-HisyeoParserListener.prototype.exitPronoun = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#rawVerbs.
-HisyeoParserListener.prototype.enterRawVerbs = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#rawVerbs.
-HisyeoParserListener.prototype.exitRawVerbs = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#rawNouns.
-HisyeoParserListener.prototype.enterRawNouns = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#rawNouns.
-HisyeoParserListener.prototype.exitRawNouns = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#rawModifiers.
-HisyeoParserListener.prototype.enterRawModifiers = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#rawModifiers.
-HisyeoParserListener.prototype.exitRawModifiers = function(ctx) {
-};
-
-
-// Enter a parse tree produced by HisyeoParser#connector.
-HisyeoParserListener.prototype.enterConnector = function(ctx) {
-};
-
-// Exit a parse tree produced by HisyeoParser#connector.
-HisyeoParserListener.prototype.exitConnector = function(ctx) {
-};
-
-
-
-exports.HisyeoParserListener = HisyeoParserListener;
