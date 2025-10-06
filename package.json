@@ -1,0 +1,21 @@
+{
+  "name": "antlr-hisyeo-node",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@tensorflow/tfjs": "^4.22.0",
+    "antlr4": "^4.7.2",
+    "antlr4-c3": "^3.4.4"
+  },
+  "devDependencies": {
+    "@types/antlr4": "^4.11.6"
+  }
+}
