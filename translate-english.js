@@ -1,10 +1,13 @@
-const tf = require('@tensorflow/tfjs');
-const fs = require('fs');
-const { HisyeoLexer } = require('./grammar/HisyeoLexer');
-const { HisyeoParser } = require('./grammar/HisyeoParser');
-const antlr4 = require('antlr4/index');
-const { ATN } = require('antlr4/atn/ATN');
-const { IntervalSet } = require('antlr4/IntervalSet');
+import tf from '@tensorflow/tfjs';
+tf.env().set('PROD', true);
+import '@tensorflow/tfjs-node';
+import fs from 'fs';
+import HisyeoLexer from './grammar/HisyeoLexer.js';
+import HisyeoParser from './grammar/HisyeoParser.js';
+import antlr4 from 'antlr4';
+// import { ATN } from 'antlr4/atn/ATN.js';
+
+import readline from 'readline';
 
 const metadata = JSON.parse(fs.readFileSync('en-hisyeo-model-metadata.json', 'utf-8'));
 const { hisyeoVocab, englishVocab, maxHisyeoLen, maxEnglishLen } = metadata;
@@ -83,7 +86,7 @@ function getValidNextTokens(partialSentence) {
         }
     }
 
-    const validTokens = new IntervalSet();
+    const validTokens = new antlr4.IntervalSet();
     for (const transition of state.transitions) {
         if (transition.label) {
             validTokens.addSet(transition.label);
@@ -205,15 +208,15 @@ async function translate(sentence, encoder, decoder, beamWidth = 3) {
 async function main() {
     const { encoder, decoder } = await loadModels();
     
-    const readline = require('readline').createInterface({
+    const rl = readline.createInterface({
         input: process.stdin,
         output: process.stdout
     });
 
-    readline.question('Enter a sentence in English to translate: ', async (sentence) => {
+    rl.question('Enter a sentence in English to translate: ', async (sentence) => {
         const translation = await translate(sentence, encoder, decoder);
         console.log('Hisyeo Translation:', translation);
-        readline.close();
+        rl.close();
     });
 }
 

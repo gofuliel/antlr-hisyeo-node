@@ -1,5 +1,7 @@
-const tf = require('@tensorflow/tfjs');
-const fs = require('fs');
+import tf from '@tensorflow/tfjs';
+tf.env().set('PROD', true);
+import '@tensorflow/tfjs-node';
+import fs from 'fs';
 
 const translationsCsvPath = 'translations.csv';
 
