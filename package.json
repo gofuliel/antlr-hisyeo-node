@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "start": "node server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -13,8 +14,14 @@
   "dependencies": {
     "@tensorflow/tfjs": "^4.22.0",
     "@tensorflow/tfjs-node": "^4.22.0",
-    "antlr4": "^4.7.2",
-    "antlr4-c3": "^3.4.4"
+    "antlr4": "^4.13.2",
+    "antlr4-c3": "^3.4.4",
+    "body-parser": "^2.2.0",
+    "csv-writer": "^1.6.0",
+    "express": "^5.1.0",
+    "unescape-unicode": "^0.3.0",
+    "ws": "^8.18.3",
+    "yargs": "^18.0.0"
   },
   "devDependencies": {
     "@types/antlr4": "^4.11.6"

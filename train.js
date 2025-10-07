@@ -2,6 +2,13 @@ import tf from '@tensorflow/tfjs';
 tf.env().set('PROD', true);
 import '@tensorflow/tfjs-node';
 import fs from 'fs';
+import yargs from 'yargs';
+
+const argv = yargs(process.argv.slice(2)).options({
+    modelName: { type: 'string', default: 'en-hisyeo', alias: 'm' },
+    epochs: { type: 'number', default: 100, alias: 'e' },
+    learningRate: { type: 'number', default: 0.001, alias: 'lr' },
+}).argv;
 
 const translationsCsvPath = 'translations.csv';
 
@@ -123,20 +130,20 @@ async function main() {
   const output = decoderDense.apply(decoderOutput);
 
   const model = tf.model({inputs: [encoderInput, decoderInput], outputs: output});
-  model.compile({optimizer: 'adam', loss: 'sparseCategoricalCrossentropy'});
+  model.compile({optimizer: tf.train.adam(argv.learningRate), loss: 'sparseCategoricalCrossentropy'});
   model.summary();
 
   const decoderInputData = hisyeoSequences.slice([0, 0], [hisyeoSequences.shape[0], hisyeoSequences.shape[1] - 1]);
   let decoderTargetData = hisyeoSequences.slice([0, 1], [hisyeoSequences.shape[0], hisyeoSequences.shape[1] - 1]);
   decoderTargetData = decoderTargetData.reshape([...decoderTargetData.shape, 1]);
 
-  console.log("Training English-to-Hisyeo model...");
+  console.log(`Training ${argv.modelName} model...`);
   await model.fit([englishSequences, decoderInputData], decoderTargetData, {
     batchSize,
-    epochs: 100,
+    epochs: argv.epochs,
     callbacks: {
       onEpochEnd: (epoch, logs) => {
-        console.log(`Epoch ${epoch + 1}: loss = ${logs.loss.toFixed(4)}`);
+        console.log(`Epoch ${epoch + 1}/${argv.epochs}: loss = ${logs.loss.toFixed(4)}`);
       }
     }
   });
@@ -157,8 +164,8 @@ async function main() {
       }
   }
 
-  fs.writeFileSync('en-hisyeo-model-weights.json', JSON.stringify(weightData));
-  console.log("Model weights saved to en-hisyeo-model-weights.json");
+  fs.writeFileSync(`${argv.modelName}-model-weights.json`, JSON.stringify(weightData));
+  console.log(`Model weights saved to ${argv.modelName}-model-weights.json`);
 
   const metadata = {
       hisyeoVocab,
@@ -166,8 +173,8 @@ async function main() {
       maxHisyeoLen,
       maxEnglishLen
   };
-  fs.writeFileSync('en-hisyeo-model-metadata.json', JSON.stringify(metadata));
-  console.log("Model metadata saved to en-hisyeo-model-metadata.json");
+  fs.writeFileSync(`${argv.modelName}-model-metadata.json`, JSON.stringify(metadata));
+  console.log(`Model metadata saved to ${argv.modelName}-model-metadata.json`);
 }
 
 main();
