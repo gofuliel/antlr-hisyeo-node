@@ -1,3 +1,12 @@
+function unescapeUnicode(text) {
+    return decodeURIComponent(JSON.parse(`"${text.replaceAll('"', '\\"')}"`))
+}
+
+function pad(dayOrMonth) {
+    if (dayOrMonth > 9) return dayOrMonth;
+    else return `0${dayOrMonth}`
+}
+
 $(document).ready(() => {
     const addTranslationButton = $('#add-translation-button');
     const englishInput = $('#english-input');
@@ -10,11 +19,21 @@ $(document).ready(() => {
     const modelNameInput = $('#model-name');
     const epochsInput = $('#epochs');
     const learningRateInput = $('#learning-rate');
+    const trainingProgress = $('#training-progress');
     const trainingStatus = $('#training-status');
+    const hisyeoValidationStatus = $('<div id="hisyeo-validation-status"></div>');
+    hisyeoInput.after(hisyeoValidationStatus);
 
-    const socket = new WebSocket(`ws://${window.location.host}`);
+
+    const socket = new WebSocket(`ws://localhost:3000`);
 
     socket.onmessage = (event) => {
+        const epochCapture = event.data.match(/Epoch (\d+) \/ (\d+)/)
+        if (epochCapture) {
+            const percentage = (Number(epochCapture[1]) / Number(epochCapture[2])) * 100
+            trainingProgress.html(`<div class="progress-bar" role="progressbar" style="width: ${percentage}%" aria-valuenow="${epochCapture[1]}" aria-valuemin="0" aria-valuemax="${epochCapture[2]}">${epochCapture[1]}</div>`)
+        }
+        
         trainingStatus.append(`<p>${event.data}</p>`);
         trainingStatus.scrollTop(trainingStatus[0].scrollHeight);
     };
@@ -26,14 +45,55 @@ $(document).ready(() => {
             method: 'GET',
             success: (models) => {
                 modelSelect.empty();
-                models.forEach(model => {
-                    modelSelect.append(`<option value="${model}">${model}</option>`);
+                models.forEach((model, i, arr) => {
+                    modelSelect.append(`<option value="${model}" ${arr.length - 1 == i ? 'selected' : ''}>${model}</option>`);
                 });
+                const d = new Date()
+                const [yyyy, mm, dd] = [d.getFullYear(), pad(d.getMonth() + 1), pad(d.getDate())]
+                const newVersion = Number(models.at(-1).match(/v(\d+)/)?.[1]) + 1
+                modelNameInput.val(`${yyyy}${mm}${dd}-v${newVersion}`)
             }
         });
     }
 
     fetchModels();
+
+    hisyeoInput.on('keyup', () => {
+        const text = hisyeoInput.val();
+        if (text) {
+            $.ajax({
+                url: '/api/validate-hisyeo',
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ text }),
+                success: (data) => {
+                    if (!text.trim().length) {
+                        hisyeoInput.removeClass('is-valid');
+                        hisyeoInput.addClass('is-invalid');
+                        hisyeoValidationStatus.html([
+                            '<p class="text-danger">Must provide at least one Hîsyêô word.</p>',
+                            ...data.errors.map(e => `<p class="text-danger">${unescapeUnicode(e.msg)}</p>`)
+                        ].join(''));
+                    } else if (!['.', '?'].includes(text.at(-1))) {
+                        hisyeoInput.removeClass('is-valid');
+                        hisyeoInput.addClass('is-invalid');
+                        hisyeoValidationStatus.html([
+                            '<p class="text-danger">Must provide sentence final punctuation.</p>',
+                            ...data.errors.map(e => `<p class="text-danger">${unescapeUnicode(e.msg)}</p>`)
+                        ].join(''));
+                    } else if (data.isValid) {
+                        hisyeoInput.removeClass('is-invalid');
+                        hisyeoInput.addClass('is-valid');
+                        hisyeoValidationStatus.empty();
+                    } else {
+                        hisyeoInput.removeClass('is-valid');
+                        hisyeoInput.addClass('is-invalid');
+                        hisyeoValidationStatus.html(data.errors.map(e => `<p class="text-danger">${e.msg}</p>`).join(''));
+                    }
+                }
+            });
+        }
+    });
 
     addTranslationButton.click(() => {
         const english = englishInput.val();
@@ -49,6 +109,8 @@ $(document).ready(() => {
                     alert('Translation added successfully!');
                     englishInput.val('');
                     hisyeoInput.val('');
+                    hisyeoInput.removeClass('is-valid is-invalid');
+                    hisyeoValidationStatus.empty();
                 },
                 error: (err) => {
                     alert('Error adding translation: ' + err.responseText);

@@ -3,6 +3,7 @@ tf.env().set('PROD', true);
 import '@tensorflow/tfjs-node';
 import fs from 'fs';
 import yargs from 'yargs';
+import { parse } from 'csv-parse/sync';
 
 const argv = yargs(process.argv.slice(2)).options({
     modelName: { type: 'string', default: 'en-hisyeo', alias: 'm' },
@@ -75,7 +76,6 @@ function sentencesToSequences(sentences, wordToIndex, maxLen) {
     return tf.tensor2d(paddedSequences, [paddedSequences.length, maxLen]);
 }
 
-
 async function main() {
   if (!fs.existsSync(translationsCsvPath)) {
     console.log("No translations.csv file found. Please add some data using 'node index.js'");
@@ -83,20 +83,10 @@ async function main() {
   }
 
   const data = fs.readFileSync(translationsCsvPath, { encoding: 'utf-8' });
-  const lines = data.split('\n').slice(1).filter(line => line.trim() !== ''); // Skip header and empty lines
+  const records = parse(data, { columns: true, skip_empty_lines: true });
 
-  const hisyeoSentences = [];
-  const englishSentences = [];
-
-  for (const line of lines) {
-    const parts = line.split('","');
-    if (parts.length === 3) {
-      const hisyeo = parts[0].trim().replace(/"/g, '');
-      const english = parts[2].trim().replace(/"/g, '');
-      hisyeoSentences.push(hisyeo);
-      englishSentences.push(english);
-    }
-  }
+  const hisyeoSentences = records.map(record => record.hisyeo);
+  const englishSentences = records.map(record => record.english);
 
   if (hisyeoSentences.length < 2) {
     console.log("Not enough data to train. Please add at least 2 translations using 'node index.js'");

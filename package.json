@@ -17,6 +17,7 @@
     "antlr4": "^4.13.2",
     "antlr4-c3": "^3.4.4",
     "body-parser": "^2.2.0",
+    "csv-parse": "^6.1.0",
     "csv-writer": "^1.6.0",
     "express": "^5.1.0",
     "unescape-unicode": "^0.3.0",

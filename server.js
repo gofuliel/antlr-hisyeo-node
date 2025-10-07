@@ -1,10 +1,14 @@
 import express from 'express';
 import bodyParser from 'body-parser';
-import { existsSync, readFileSync, readdir } from 'fs';
+import fs from 'fs';
+
 import { createObjectCsvWriter } from 'csv-writer';
 import { input, layers, model as _model, tensor, tensor2d, topk as _topk } from '@tensorflow/tfjs-node';
 import { spawn } from 'child_process';
 import ws, { WebSocketServer } from 'ws';
+import antlr4 from 'antlr4';
+import HisyeoLexer from './grammar/HisyeoLexer.js';
+import HisyeoParser from './grammar/HisyeoParser.js';
 
 const app = express();
 const port = 3000;
@@ -33,19 +37,26 @@ app.use(bodyParser.json());
 // Translation logic from translate-english.js
 let encoder, decoder, metadata;
 
-async function loadModels(modelName = 'en-hisyeo') {
+async function loadModels(preferredModel) {
+    const modelName = preferredModel ?? modefs.readdirSync('.')
+        .filter(filename => filename.endsWith('model-metadata.json'))
+        .at(-1)
+        .split('-model-metadata')
+        .at(0)
+
+
     const modelPath = `${modelName}-model-weights.json`;
     const metadataPath = `${modelName}-model-metadata.json`;
 
-    if (!existsSync(modelPath) || !existsSync(metadataPath)) {
+    if (!fs.existsSync || !fs.existsSync(metadataPath)) {
         console.error(`Model files not found for ${modelName}`);
         return;
     }
 
-    metadata = JSON.parse(readFileSync(metadataPath, 'utf-8'));
+    metadata = JSON.parse(fs.readFileSync(metadataPath, 'utf-8'));
     const { hisyeoVocab, englishVocab, maxHisyeoLen, maxEnglishLen } = metadata;
 
-    const weightData = JSON.parse(readFileSync(modelPath, 'utf-8'));
+    const weightData = JSON.parse(fs.readFileSync(modelPath, 'utf-8'));
 
     const embeddingDim = 32;
     const units = 64;
@@ -191,8 +202,9 @@ async function translate(sentence, beamWidth = 3) {
 const csvWriter = createObjectCsvWriter({
     path: 'translations.csv',
     header: [
-        { id: 'english', title: 'english' },
         { id: 'hisyeo', title: 'hisyeo' },
+        { id: 'parse_tree', title: 'parse_tree' },
+        { id: 'english', title: 'english' },
     ],
     append: true,
 });
@@ -204,7 +216,14 @@ app.post('/api/translations', (req, res) => {
         return res.status(400).send('Both English and Hisyeo translations are required.');
     }
 
-    const records = [{ english, hisyeo }];
+    const chars = new antlr4.InputStream(hisyeo);
+    const lexer = new HisyeoLexer(chars);
+    const tokens = new antlr4.CommonTokenStream(lexer);
+    const parser = new HisyeoParser(tokens);
+    const tree = parser.sentences();
+    const parse_tree = tree.toStringTree(parser.ruleNames);
+
+    const records = [{ english, hisyeo, parse_tree }];
 
     csvWriter.writeRecords(records)
         .then(() => {
@@ -234,7 +253,7 @@ app.post('/api/translate', async (req, res) => {
 });
 
 app.get('/api/models', (req, res) => {
-    readdir('.', (err, files) => {
+    fs.readdir('.', (err, files) => {
         if (err) {
             console.error(err);
             return res.status(500).send('Error reading models.');
@@ -281,4 +300,36 @@ app.post('/api/models', (req, res) => {
         });
         res.status(200).send(`Training process for ${modelName} started.`);
     });
+});
+
+class ErrorListener extends antlr4.error.ErrorListener {
+    constructor() {
+        super();
+        this.errors = [];
+    }
+
+    syntaxError(recognizer, offendingSymbol, line, column, msg, e) {
+        this.errors.push({ line, column, msg });
+    }
+}
+
+app.post('/api/validate-hisyeo', (req, res) => {
+    const { text } = req.body;
+    const chars = new antlr4.InputStream(text);
+    const lexer = new HisyeoLexer(chars);
+    const tokens = new antlr4.CommonTokenStream(lexer);
+    const parser = new HisyeoParser(tokens);
+    const errorListener = new ErrorListener();
+    parser.removeErrorListeners();
+    parser.addErrorListener(errorListener);
+    lexer.removeErrorListeners();
+    lexer.addErrorListener(errorListener);
+    
+    parser.sentences(); // Start parsing from the root rule
+
+    if (errorListener.errors.length > 0) {
+        res.json({ isValid: false, errors: errorListener.errors });
+    } else {
+        res.json({ isValid: true });
+    }
 });
