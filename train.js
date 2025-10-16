@@ -1,9 +1,10 @@
 import tf from '@tensorflow/tfjs';
 tf.env().set('PROD', true);
-import '@tensorflow/tfjs-node';
+import '@tensorflow/tfjs-node-gpu';
 import fs from 'fs';
 import yargs from 'yargs';
 import { parse } from 'csv-parse/sync';
+import path from 'path';
 
 const argv = yargs(process.argv.slice(2)).options({
     modelName: { type: 'string', default: 'en-hisyeo', alias: 'm' },
@@ -85,6 +86,8 @@ async function main() {
   const data = fs.readFileSync(translationsCsvPath, { encoding: 'utf-8' });
   const records = parse(data, { columns: true, skip_empty_lines: true });
 
+  
+  const parseTreeSentences = records.map(record => record.parse_tree.replace(/\(|\)/g, '').trim());
   const hisyeoSentences = records.map(record => record.hisyeo);
   const englishSentences = records.map(record => record.english);
 
@@ -95,16 +98,20 @@ async function main() {
 
   const hisyeoVocab = buildVocabulary(hisyeoSentences);
   const englishVocab = buildVocabulary(englishSentences);
+  const parseTreeVocab = buildVocabulary(parseTreeSentences);
 
   const maxHisyeoLen = Math.max(...hisyeoSentences.map(s => s.split(' ').length)) + 2;
   const maxEnglishLen = Math.max(...englishSentences.map(s => s.split(' ').length)) + 2;
+  const maxParseTreeLen = Math.max(...parseTreeSentences.map(s => s.split(' ').length)) + 2;
+  const maxLen = Math.max(maxHisyeoLen, maxParseTreeLen);
 
-  const hisyeoSequences = sentencesToSequences(hisyeoSentences, hisyeoVocab.wordToIndex, maxHisyeoLen);
+  const hisyeoSequences = sentencesToSequences(hisyeoSentences, hisyeoVocab.wordToIndex, maxLen);
   const englishSequences = sentencesToSequences(englishSentences, englishVocab.wordToIndex, maxEnglishLen);
+  const parseTreeSequences = sentencesToSequences(parseTreeSentences, parseTreeVocab.wordToIndex, maxLen);
 
   const embeddingDim = 32;
   const units = 64;
-  const batchSize = 2;
+  const batchSize = 1;
 
   const encoderInput = tf.input({shape: [maxEnglishLen], name: 'encoder_input'});
   const encoderEmbedding = tf.layers.embedding({inputDim: englishVocab.vocabSize, outputDim: embeddingDim, name: 'encoder_embedding'}).apply(encoderInput);
@@ -112,23 +119,34 @@ async function main() {
   const [_, stateH, stateC] = encoder.apply(encoderEmbedding);
   const encoderStates = [stateH, stateC];
 
-  const decoderInput = tf.input({shape: [maxHisyeoLen - 1], name: 'decoder_input'});
+  const decoderInput = tf.input({shape: [maxLen - 1], name: 'decoder_input'});
   const decoderEmbedding = tf.layers.embedding({inputDim: hisyeoVocab.vocabSize, outputDim: embeddingDim, name: 'decoder_embedding'}).apply(decoderInput);
   const decoderLstm = tf.layers.lstm({units, returnSequences: true, name: 'decoder_lstm'});
   const decoderOutput = decoderLstm.apply(decoderEmbedding, {initialState: encoderStates});
-  const decoderDense = tf.layers.dense({units: hisyeoVocab.vocabSize, activation: 'softmax', name: 'decoder_dense'});
-  const output = decoderDense.apply(decoderOutput);
+  
+  const translationDense = tf.layers.dense({units: hisyeoVocab.vocabSize, activation: 'softmax', name: 'translation_output'});
+  const translationOutput = translationDense.apply(decoderOutput);
 
-  const model = tf.model({inputs: [encoderInput, decoderInput], outputs: output});
-  model.compile({optimizer: tf.train.adam(argv.learningRate), loss: 'sparseCategoricalCrossentropy'});
+  const parseTreeDense = tf.layers.dense({units: parseTreeVocab.vocabSize, activation: 'softmax', name: 'parse_tree_output'});
+  const parseTreeOutput = parseTreeDense.apply(decoderOutput);
+
+  const model = tf.model({inputs: [encoderInput, decoderInput], outputs: [translationOutput, parseTreeOutput]});
+  model.compile({
+      optimizer: tf.train.adam(argv.learningRate), 
+      loss: {'translation_output': 'sparseCategoricalCrossentropy', 'parse_tree_output': 'sparseCategoricalCrossentropy'},
+      lossWeights: {'translation_output': 1.0, 'parse_tree_output': 0.2}
+    });
   model.summary();
 
   const decoderInputData = hisyeoSequences.slice([0, 0], [hisyeoSequences.shape[0], hisyeoSequences.shape[1] - 1]);
   let decoderTargetData = hisyeoSequences.slice([0, 1], [hisyeoSequences.shape[0], hisyeoSequences.shape[1] - 1]);
   decoderTargetData = decoderTargetData.reshape([...decoderTargetData.shape, 1]);
 
+  let parseTreeTargetData = parseTreeSequences.slice([0, 1], [parseTreeSequences.shape[0], parseTreeSequences.shape[1] - 1]);
+  parseTreeTargetData = parseTreeTargetData.reshape([...parseTreeTargetData.shape, 1]);
+
   console.log(`Training ${argv.modelName} model...`);
-  await model.fit([englishSequences, decoderInputData], decoderTargetData, {
+  await model.fit([englishSequences, decoderInputData], [decoderTargetData, parseTreeTargetData], {
     batchSize,
     epochs: argv.epochs,
     callbacks: {
@@ -154,16 +172,17 @@ async function main() {
       }
   }
 
-  fs.writeFileSync(`${argv.modelName}-model-weights.json`, JSON.stringify(weightData));
+  fs.writeFileSync(path.join('.', 'models', `${argv.modelName}-model-weights.json`), JSON.stringify(weightData));
   console.log(`Model weights saved to ${argv.modelName}-model-weights.json`);
 
   const metadata = {
       hisyeoVocab,
       englishVocab,
-      maxHisyeoLen,
+      parseTreeVocab,
+      maxLen,
       maxEnglishLen
   };
-  fs.writeFileSync(`${argv.modelName}-model-metadata.json`, JSON.stringify(metadata));
+  fs.writeFileSync(path.join('.', 'models', `${argv.modelName}-model-metadata.json`), JSON.stringify(metadata));
   console.log(`Model metadata saved to ${argv.modelName}-model-metadata.json`);
 }
 

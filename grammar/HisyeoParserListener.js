@@ -14,6 +14,15 @@ export default class HisyeoParserListener extends antlr4.tree.ParseTreeListener 
 	}
 
 
+	// Enter a parse tree produced by HisyeoParser#sentencePunctuation.
+	enterSentencePunctuation(ctx) {
+	}
+
+	// Exit a parse tree produced by HisyeoParser#sentencePunctuation.
+	exitSentencePunctuation(ctx) {
+	}
+
+
 	// Enter a parse tree produced by HisyeoParser#sentence.
 	enterSentence(ctx) {
 	}
@@ -158,12 +167,12 @@ export default class HisyeoParserListener extends antlr4.tree.ParseTreeListener 
 	}
 
 
-	// Enter a parse tree produced by HisyeoParser#baseVerb.
-	enterBaseVerb(ctx) {
+	// Enter a parse tree produced by HisyeoParser#verbAsNonVerb.
+	enterVerbAsNonVerb(ctx) {
 	}
 
-	// Exit a parse tree produced by HisyeoParser#baseVerb.
-	exitBaseVerb(ctx) {
+	// Exit a parse tree produced by HisyeoParser#verbAsNonVerb.
+	exitVerbAsNonVerb(ctx) {
 	}
 
 

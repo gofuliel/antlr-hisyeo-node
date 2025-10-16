@@ -12,6 +12,12 @@ export default class HisyeoParserVisitor extends antlr4.tree.ParseTreeVisitor {
 	}
 
 
+	// Visit a parse tree produced by HisyeoParser#sentencePunctuation.
+	visitSentencePunctuation(ctx) {
+	  return this.visitChildren(ctx);
+	}
+
+
 	// Visit a parse tree produced by HisyeoParser#sentence.
 	visitSentence(ctx) {
 	  return this.visitChildren(ctx);
@@ -108,8 +114,8 @@ export default class HisyeoParserVisitor extends antlr4.tree.ParseTreeVisitor {
 	}
 
 
-	// Visit a parse tree produced by HisyeoParser#baseVerb.
-	visitBaseVerb(ctx) {
+	// Visit a parse tree produced by HisyeoParser#verbAsNonVerb.
+	visitVerbAsNonVerb(ctx) {
 	  return this.visitChildren(ctx);
 	}
 

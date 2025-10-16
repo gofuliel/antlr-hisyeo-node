@@ -13,7 +13,7 @@
   "type": "module",
   "dependencies": {
     "@tensorflow/tfjs": "^4.22.0",
-    "@tensorflow/tfjs-node": "^4.22.0",
+    "@tensorflow/tfjs-node-gpu": "^4.22.0",
     "antlr4": "^4.13.2",
     "antlr4-c3": "^3.4.4",
     "body-parser": "^2.2.0",

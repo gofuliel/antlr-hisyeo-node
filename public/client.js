@@ -161,4 +161,64 @@ $(document).ready(() => {
             });
         }
     });
+
+    let validTranslations = [];
+
+    $('#upload-csv-button').click(() => {
+        const file = $('#csv-file-input')[0].files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const content = e.target.result;
+                $.ajax({
+                    url: '/api/validate-csv',
+                    method: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({ csv: content }),
+                    success: (data) => {
+                        validTranslations = data.filter(item => item.isValid);
+                        const invalidTranslations = data.filter(item => !item.isValid);
+
+                        let modalBody = '<div class="alert alert-success"><strong>Valid Translations:</strong></div>';
+                        modalBody += '<ul>';
+                        validTranslations.forEach(item => {
+                            modalBody += `<li>${item.english} -> ${item.hisyeo}</li>`;
+                        });
+                        modalBody += '</ul>';
+
+                        if (invalidTranslations.length > 0) {
+                            modalBody += '<div class="alert alert-danger mt-3"><strong>Invalid Translations:</strong></div>';
+                            modalBody += '<ul>';
+                            invalidTranslations.forEach(item => {
+                                modalBody += `<li>${item.english} -> ${item.hisyeo}</li>`;
+                            });
+                            modalBody += '</ul>';
+                        }
+
+                        $('#validation-modal-body').html(modalBody);
+                        $('#validation-modal').modal('show');
+                    }
+                });
+            };
+            reader.readAsText(file);
+        }
+    });
+
+    $('#confirm-append-button').click(() => {
+        if (validTranslations.length > 0) {
+            $.ajax({
+                url: '/api/append-csv',
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ translations: validTranslations }),
+                success: () => {
+                    alert('Translations appended successfully!');
+                    $('#validation-modal').modal('hide');
+                },
+                error: (err) => {
+                    alert('Error appending translations: ' + err.responseText);
+                }
+            });
+        }
+    });
 });
